@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# SDModels <a href="https://www.markus-ulmer.ch/SDModels/"><img src="man/figures/logo.png" align="right" height="120" alt="SDModels website" /></a>
+# SDModels <a href="https://markus-ulmer.ch/SDModels/"><img src="man/figures/logo.png" align="right" height="120" alt="SDModels website" /></a>
 
 <!-- badges: start -->
 
@@ -14,16 +14,15 @@ overall](https://cranlogs.r-pkg.org/badges/grand-total/SDModels?color=brightgree
 Spectrally Deconfounded Models (SDModels) is a package with methods to
 screen for and analyze non-linear sparse direct effects in the presence
 of unobserved confounding using the spectral deconfounding techniques
-(Ćevid, Bühlmann, and Meinshausen (2020), Guo, Ćevid, and Bühlmann
-(2022)). These methods have been shown to be a good estimate for the
-true direct effect if we observe many covariates, e.g., high-dimensional
-settings, and we have fairly dense confounding. Even if the assumptions
-are violated, it seems like there is not much to lose, and the SDModels
-will, in general, estimate a function closer to the true one than
-classical least squares optimization. SDModels provides software for
-Spectrally Deconfounded Additive Models (SDAMs) (Scheidegger, Guo, and
-Bühlmann (2025)) and Spectrally Deconfounded Random Forests
-(SDForest)(Ulmer, Scheidegger, and Bühlmann (2025)).
+(Ćevid et al. (2020), Guo et al. (2022)). These methods have been shown
+to be a good estimate for the true direct effect if we observe many
+covariates, e.g., high-dimensional settings, and we have fairly dense
+confounding. Even if the assumptions are violated, it seems like there
+is not much to lose, and the SDModels will, in general, estimate a
+function closer to the true one than classical least squares
+optimization. SDModels provides software for Spectrally Deconfounded
+Additive Models (SDAMs) (Scheidegger et al. (2025)) and Spectrally
+Deconfounded Random Forests (SDForest)(Ulmer et al. (2026)).
 
 ![](man/figures/confModel.png)
 
@@ -55,7 +54,7 @@ pak::pkg_install('markusul/SDModels')
 This is a basic example on how to estimate the direct effect of $X$ on
 $Y$ using SDForest. You can learn more about analyzing sparse direct
 effects estimated by SDForest in the article
-[SDForest](https://www.markus-ulmer.ch/SDModels/articles/SDForest.html).
+[SDForest](https://markus-ulmer.ch/SDModels/articles/SDForest.html).
 
 ``` r
 library(SDModels)
@@ -76,13 +75,13 @@ fit
 #> 
 #> Number of trees:  100 
 #> Number of covariates:  50 
-#> OOB loss:  0.1617913 
-#> OOB spectral loss:  0.05095329
+#> OOB loss:  0.1616563 
+#> OOB spectral loss:  0.0509305
 ```
 
 You can also estimate just one Spectrally Deconfounded Regression Tree
 using the `SDTree` function. See also the article
-[SDTree](https://www.markus-ulmer.ch/SDModels/articles/SDTree.html).
+[SDTree](https://markus-ulmer.ch/SDModels/articles/SDTree.html).
 
 ``` r
 Tree <- SDTree(Y ~ ., train_data, cp = 0.01)
@@ -91,7 +90,7 @@ Tree <- SDTree(Y ~ ., train_data, cp = 0.01)
 
 Or you can estimate a Spectrally Deconfounded Additive Model, with
 theoretical guarantees, using the `SDAM` function. See also the article
-[SDAM](https://www.markus-ulmer.ch/SDModels/articles/SDAM.html).
+[SDAM](https://markus-ulmer.ch/SDModels/articles/SDAM.html).
 
 ``` r
 model <- SDAM(Y ~ ., train_data)
@@ -102,8 +101,7 @@ model
 #> Number of active covariates:  3
 ```
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-Cevid2020SpectralModels" class="csl-entry">
 
@@ -127,16 +125,17 @@ under hidden confounding</span>.” *The Annals of Statistics* 50 (3).
 
 Scheidegger, Cyrill, Zijian Guo, and Peter Bühlmann. 2025. “Spectral
 Deconfounding for High-Dimensional Sparse Additive Models.” *ACM / IMS
-J. Data Sci.* <https://doi.org/10.1145/3711116>.
+J. Data Sci.* (New York, NY, USA), ahead of print.
+<https://doi.org/10.1145/3711116>.
 
 </div>
 
 <div id="ref-ulmer2025spectrallydeconfoundedrandomforests"
 class="csl-entry">
 
-Ulmer, Markus, Cyrill Scheidegger, and Peter Bühlmann. 2025. “Spectrally
+Ulmer, Markus, Cyrill Scheidegger, and Peter Bühlmann. 2026. “Spectrally
 Deconfounded Random Forests.” *Journal of Computational and Graphical
-Statistics*. ASA Website.
+Statistics* 35 (2): 758–68.
 <https://doi.org/10.1080/10618600.2025.2569602>.
 
 </div>
